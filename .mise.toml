@@ -24,13 +24,18 @@ no_proxy = "{{ get_env(name='no_proxy', default='') }}"
 PIP_INDEX_URL = "{{ get_env(name='PIP_INDEX_URL', default='') }}"
 
 [tools]
+# Nanolinter release archives are Linux-only; macOS uses its native source build.
+"forgejo:itiquette/nanolinter" = { version = "0.94.13", os = ["linux"], api_url = "https://codefloe.com/api/v1" }
 "aqua:casey/just" = "1.43.1"
-"aqua:rvben/rumdl" = "v0.0.185"
+"aqua:rvben/rumdl" = "0.3.10"
 "aqua:google/yamlfmt" = "v0.20.0"
 "aqua:rhysd/actionlint" = "v1.7.9"
 "aqua:zricethezav/gitleaks" = "v8.30.0"
-"forgejo:itiquette/gommitlint" = "0.9.10"
+"forgejo:itiquette/gommitlint" = { version = "0.94.5", api_url = "https://codefloe.com/api/v1" }
 "github:italia/publiccode-parser-go" = "v5.2.3"
 "pipx:reuse" = "6.2.0"
 "aqua:koalaman/shellcheck" = "v0.10.0"
 "aqua:mvdan/sh" = "v3.11.0"  # shfmt
+"aqua:opengrep/opengrep" = "1.33.1"
+"aqua:google/osv-scanner" = "2.7.0"
+"aqua:hadolint/hadolint" = "2.15.1"

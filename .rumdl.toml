@@ -7,28 +7,17 @@
 
 [global]
 # Files to exclude from linting
-exclude = [
-  "CHANGELOG.md",
-  ".mise/**",
-  "node_modules",
-  "vendor"
-]
+exclude = ["CHANGELOG.md", ".mise/**", "node_modules", "vendor", ".github-shared", "target"]
 respect-gitignore = true
 
 # Disable rules that cause issues or are not appropriate for this project
-disable = [
-  "MD034",  # no-bare-urls - causes panic with Swedish chars
-  "MD041",  # first-line-h1 - copyright headers come first
-  "MD052",  # reference-links-images - template placeholders
-  "MD005",  # list-indent - conflicts with existing style
-  "MD006",  # ul-start-left - conflicts with existing style  
-  "MD007",  # ul-indent - conflicts with existing style
-  "MD032",  # blanks-around-lists - too strict
-  "MD022",  # blanks-around-headings - too strict
-  "MD029",  # ol-prefix - ordered list numbering style
-  "MD031",  # blanks-around-fences - too strict
-  "MD036"   # emphasis-heading - valid use of emphasis
-]
+disable = ["MD034", "MD041", "MD052", "MD005", "MD006", "MD007", "MD032", "MD022", "MD029", "MD031", "MD036", "MD013"]
+
+# The files under templates/ are copied to the root of a new project, and
+# their relative links (LICENSE, DEVELOPMENT.md) point at files that exist
+# there, not here.
+[per-file-ignores]
+"templates/**" = ["MD057"]
 
 [MD003]
 style = "atx"
