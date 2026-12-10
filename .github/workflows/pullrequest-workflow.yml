@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2025 The Open Source Project Template Authors
+#
+# SPDX-License-Identifier: CC0-1.0
+name: Pull Request Workflow
+# Forge CI owns the lint and security gate: the checks of nanolinter.toml,
+# which fail the pull request on a finding. It runs no tests: a project made
+# from this template adds its own test job beside pr-checks and requires
+# both as status checks.
+on: # yamllint disable-line rule:truthy
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pr-checks:
+    name: Quality checks
+    uses: diggsweden/forge-ci/.github/workflows/pullrequest-orchestrator.yml@9ea1e2442619cf55ad54b594a2661a4b80c57582 # v0.96.4
+    permissions:
+      actions: read
+      contents: read
+    # The jobs run on the automatic GITHUB_TOKEN; CODE_SCANNING_TOKEN is
+    # optional and only enables the SARIF upload to Code Scanning.
+    secrets:
+      CODE_SCANNING_TOKEN: ${{ secrets.CODE_SCANNING_TOKEN }}
+    with:
+      # The lint image, pinned by digest: the plan job refuses a tag. Projects
+      # using this template pick the flavour of their type: java (maven),
+      # kotlin (gradle, gradle-android), javascript-typescript (npm),
+      # rust (cargo), go (go), swift (xcode-ios), core otherwise.
+      nanolinter-image: ghcr.io/itiquette/nanolinter:v0.94.20-core@sha256:d7698baa73106d3feb215e0d4f8aed8c974769cf3a4c5c5b7e5e7cd8d3bd81c6
+      # Runtime images are pinned to the same Forge CI release.
+      runtime-image: ghcr.io/diggsweden/forge-ci-runtime-base@sha256:a76ffe677601fcd1c9ff5efca146e141b5394ffe33de7d316f5e6fd1a773b23b # v0.96.4
+      # Lint findings fail the pull request, as the lint job did before.
+      # Dependency advisories are reported and do not fail it: the scan
+      # covers every dependency, not only the ones a pull request changes.
+      enforce-lint: true
