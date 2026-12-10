@@ -133,7 +133,7 @@ The `.mise.toml` file defines exact versions for reproducible builds:
 | **yamlfmt** | YAML formatting/linting | go | [GitHub](https://github.com/google/yamlfmt) |
 | **actionlint** | GitHub Actions linting | go | [GitHub](https://github.com/rhysd/actionlint) |
 | **gitleaks** | Secret scanning | go | [GitHub](https://github.com/gitleaks/gitleaks) |
-| **gommitlint** | Commit message validation | go | [Forgejo](https://codeberg.org/itiquette/gommitlint) |
+| **gommitlint** | Commit message validation | go | [Codefloe](https://codefloe.com/itiquette/gommitlint) |
 | **publiccode-parser** | publiccode.yml validation | ubi | [GitHub](https://github.com/italia/publiccode-parser-go) |
 
 #### System Package
@@ -184,6 +184,8 @@ apt install reuse  # Debian/Ubuntu
 | `justfile` | Command runner definitions |
 | `.mise.toml` | Tool versions (single source of truth) |
 | `.rumdl.toml` | Markdown linting rules |
+| `nanolinter.toml` | Lint checks of the pull request gate in CI |
+| `.forge-ci/artifacts.yml` | What the release and snapshot workflows build and publish |
 | `.gommitlint.yaml` | Commit message validation rules |
 | `publiccode.yml` | Public code metadata |
 | `REUSE.toml` | License compliance configuration |
@@ -330,7 +332,7 @@ mise install --force
 
 ### Local Output
 
-![Quality Check Output - Local Example](assets/quality_output_example.png)
+![Quality Check Output - Local Example](assets/quality_script_output_example.png)
 
 ## Additional Resources
 
