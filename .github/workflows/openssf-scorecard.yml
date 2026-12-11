@@ -17,11 +17,11 @@ jobs:
       actions: read
       contents: read
       id-token: write
-    uses: diggsweden/forge-ci/.github/workflows/security-openssf-scorecard.yml@9ea1e2442619cf55ad54b594a2661a4b80c57582 # v0.96.4
+    uses: diggsweden/forge-ci/.github/workflows/security-openssf-scorecard.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
     secrets:
       # Uploads the Scorecard results (SARIF) to Code Scanning.
       CODE_SCANNING_TOKEN: ${{ secrets.CODE_SCANNING_TOKEN }}
     with:
       # The SARIF upload job runs in this image with its baked forge-ci.
-      runtime-image: ghcr.io/diggsweden/forge-ci-runtime-base@sha256:a76ffe677601fcd1c9ff5efca146e141b5394ffe33de7d316f5e6fd1a773b23b # v0.96.4
+      runtime-image: ghcr.io/diggsweden/forge-ci-runtime-base:v0.96.6@sha256:2ce5cfb7da3ddfc20c7246f63af07e155102eb90c17352061a71e75dd088e397
       publish-results: true
