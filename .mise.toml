@@ -37,5 +37,5 @@ PIP_INDEX_URL = "{{ get_env(name='PIP_INDEX_URL', default='') }}"
 "aqua:koalaman/shellcheck" = "v0.12.0"
 "aqua:mvdan/sh" = "v3.15.0"  # shfmt
 "aqua:opengrep/opengrep" = "1.33.1"
-"aqua:google/osv-scanner" = "2.7.1"
-"aqua:hadolint/hadolint" = "2.16.1"
+"aqua:google/osv-scanner" = "2.8.0"
+"aqua:hadolint/hadolint" = "2.17.0"
