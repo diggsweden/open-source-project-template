@@ -17,7 +17,7 @@ jobs:
       actions: read
       contents: read
       id-token: write
-    uses: diggsweden/forge-ci/.github/workflows/security-openssf-scorecard.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
+    uses: diggsweden/forge-ci/.github/workflows/security-openssf-scorecard.yml@03bfd9f385aa3de7dc94473260804f251c039258 # v0.96.7
     secrets:
       # Uploads the Scorecard results (SARIF) to Code Scanning.
       CODE_SCANNING_TOKEN: ${{ secrets.CODE_SCANNING_TOKEN }}

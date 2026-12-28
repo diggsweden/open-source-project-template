@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   snapshot-release:
-    uses: diggsweden/forge-ci/.github/workflows/release-snapshot-orchestrator.yml@2e8d94e287335b5cb6c506fd1cdb504dc21ea4f0 # v0.96.6
+    uses: diggsweden/forge-ci/.github/workflows/release-snapshot-orchestrator.yml@03bfd9f385aa3de7dc94473260804f251c039258 # v0.96.7
     permissions:
       actions: read
       contents: read
